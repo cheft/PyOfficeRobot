@@ -49,20 +49,21 @@ def _Carry_TXL(App_Object, Hello_Str, Tel_Number, notes):
         send_keys("{VK_BACK}")
     Target_1_Wrapper.type_keys(Hello_Str)
 
-    Anchor_2 = App_Object.child_window(title='备注名')
-    Anchor_2.draw_outline(colour='green', thickness=5)
-    Anchor_2_Wrapper = Anchor_2.wrapper_object()
-    Anchor_2_Wrapper_Parent = Anchor_2_Wrapper.element_info.parent
-    Children_2 = Anchor_2_Wrapper_Parent.children()
-    Target_2 = Children_2[1]
-    Target_2_Wrapper = UIAWrapper(Target_2)
-    Target_2_Wrapper.draw_outline(colour='red', thickness=5)
-    Target_2_Wrapper.click_input()
-    Target_2_Wrapper.click_input()
-    for _ in range(30):
-        send_keys("{VK_END}")
-        send_keys("{VK_BACK}")
-    Target_2_Wrapper.type_keys(notes)
+    if notes != '':
+        Anchor_2 = App_Object.child_window(title='备注名')
+        Anchor_2.draw_outline(colour='green', thickness=5)
+        Anchor_2_Wrapper = Anchor_2.wrapper_object()
+        Anchor_2_Wrapper_Parent = Anchor_2_Wrapper.element_info.parent
+        Children_2 = Anchor_2_Wrapper_Parent.children()
+        Target_2 = Children_2[1]
+        Target_2_Wrapper = UIAWrapper(Target_2)
+        Target_2_Wrapper.draw_outline(colour='red', thickness=5)
+        Target_2_Wrapper.click_input()
+        Target_2_Wrapper.click_input()
+        for _ in range(30):
+            send_keys("{VK_END}")
+            send_keys("{VK_BACK}")
+        Target_2_Wrapper.type_keys(notes)
     # </editor-fold>
     # App_Object.capture_as_image().save(Tel_Number + ".jpg")
 
@@ -116,6 +117,7 @@ def _find_friend(WX_Windows, Tel_Number, ErrorCount):
         return True
     except:
         try:
+            WX_Windows.capture_as_image().save(Tel_Number + ".jpg")
             print(
                 "错误:当前号码出现错误,可能原因为 1.已经添加过该好友  2.该号码不存在  3.出现频繁次数了  当前号码为 : %s" % (
                     Tel_Number))
